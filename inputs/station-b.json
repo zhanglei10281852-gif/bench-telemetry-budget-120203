@@ -1,0 +1,97 @@
+{
+  "source": "window-k",
+  "role": "备用窗与本地缓存",
+  "wire": "lines",
+  "commands": [
+    "configure",
+    "summarize",
+    "transfer",
+    "transfer-full"
+  ],
+  "reports": {
+    "cache-index": {
+      "minute": 11,
+      "kind": "cacheIndex",
+      "payload": {
+        "reader": "B",
+        "capture": "wave-41",
+        "range": [
+          0,
+          6
+        ]
+      }
+    },
+    "rev-k-early": {
+      "minute": 11,
+      "kind": "configurationApplied",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "window": "K",
+        "mode": "raw"
+      },
+      "verb": "configure",
+      "subject": "B"
+    },
+    "rev-2": {
+      "minute": 15,
+      "kind": "configurationApplied",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "window": "K",
+        "mode": "raw"
+      },
+      "verb": "configure",
+      "subject": "B"
+    },
+    "bk-range": {
+      "minute": 18,
+      "kind": "rawReceived",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "capture": "wave-41",
+        "range": [
+          0,
+          6
+        ]
+      },
+      "verb": "transfer",
+      "subject": "B"
+    },
+    "bk-full": {
+      "minute": 17,
+      "kind": "rawReceived",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "capture": "wave-41",
+        "range": [
+          0,
+          9
+        ]
+      },
+      "verb": "transfer-full",
+      "subject": "B"
+    },
+    "summary-c": {
+      "minute": 14,
+      "kind": "summaryReceived",
+      "payload": {
+        "reader": "C",
+        "epoch": 2,
+        "range": [
+          4,
+          8
+        ],
+        "bounds": [
+          7,
+          10
+        ]
+      },
+      "verb": "summarize",
+      "subject": "C"
+    }
+  }
+}

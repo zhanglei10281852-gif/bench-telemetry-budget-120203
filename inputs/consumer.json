@@ -1,0 +1,21 @@
+{
+  "consumer": "修理台取数单",
+  "readback": [
+    "claim",
+    "reader",
+    "capture",
+    "range",
+    "raw"
+  ],
+  "prior": {
+    "claim": "repair-A",
+    "reader": "A",
+    "capture": "wave-reference-15",
+    "range": [
+      0,
+      8
+    ],
+    "raw": true
+  },
+  "contract": "以 claim 查已到的原片区间和旧取数单范围。补领在原入口发起，即使实物片来自另一个缓存。只有原采样的连续证据可扩展范围。"
+}

@@ -1,0 +1,67 @@
+{
+  "source": "window-j",
+  "role": "原窗和修理台",
+  "wire": "object",
+  "commands": [
+    "configure",
+    "read-buffer",
+    "transfer"
+  ],
+  "reports": {
+    "a-prefix": {
+      "minute": 12,
+      "kind": "rawCoverage",
+      "payload": {
+        "reader": "A",
+        "boot": 1,
+        "capture": "wave-reference-15",
+        "range": [
+          0,
+          5
+        ]
+      }
+    },
+    "rev-2": {
+      "minute": 12,
+      "kind": "configurationApplied",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "window": "J",
+        "mode": "raw"
+      },
+      "verb": "configure",
+      "subject": "B"
+    },
+    "raw-bj": {
+      "minute": 14,
+      "kind": "rawReceived",
+      "payload": {
+        "reader": "B",
+        "epoch": 2,
+        "capture": "wave-41",
+        "range": [
+          6,
+          9
+        ]
+      },
+      "verb": "transfer",
+      "subject": "B"
+    },
+    "a-tail": {
+      "minute": 17,
+      "kind": "rawReceived",
+      "payload": {
+        "reader": "A",
+        "epoch": 1,
+        "capture": "wave-reference-15",
+        "range": [
+          5,
+          8
+        ]
+      },
+      "verb": "read-buffer",
+      "subject": "A"
+    }
+  }
+}

@@ -1,103 +1,200 @@
 {
-  "devices": {
-    "A": {
-      "epoch": 1,
-      "slot": "J"
-    },
-    "B": {
-      "epoch": 1,
-      "slot": "J"
-    },
-    "C": {
-      "epoch": 2,
-      "slot": "K"
-    }
-  },
   "budget": {
     "J": 4,
     "K": 3
   },
   "modes": {
-    "summary": 1,
-    "raw": 3
+    "raw": 3,
+    "summary": 1
   },
-  "committed": [
-    [
-      "A",
-      "raw",
-      "J",
-      3
-    ]
+  "devices": {
+    "A": {
+      "epoch": 1,
+      "at": "J",
+      "range": [
+        0,
+        8
+      ]
+    },
+    "B": {
+      "epoch": 1,
+      "at": "J",
+      "range": [
+        0,
+        9
+      ],
+      "cacheAt": "K"
+    },
+    "C": {
+      "epoch": 2,
+      "at": "K"
+    }
+  },
+  "held": [
+    {
+      "device": "A",
+      "at": "J",
+      "mode": "raw",
+      "range": [
+        0,
+        8
+      ],
+      "due": 17
+    }
   ],
+  "coverage": {
+    "A": {
+      "completePrefix": [
+        0,
+        5
+      ],
+      "liveTail": [
+        5,
+        8
+      ],
+      "localTailBuffer": {
+        "capacity": 3,
+        "preservesEpoch": true,
+        "dumpAtJ": [
+          15,
+          17
+        ]
+      }
+    },
+    "B": {
+      "cached": [
+        0,
+        6
+      ],
+      "needsLive": [
+        6,
+        9
+      ],
+      "captureDomain": "wave-41"
+    }
+  },
+  "timing": {
+    "AOldWindowReleaseAfter": 12,
+    "KFull": [
+      11,
+      17
+    ],
+    "JShort": [
+      12,
+      15
+    ],
+    "KTail": [
+      15,
+      19
+    ],
+    "ASummaryControl": [
+      11,
+      14
+    ],
+    "CSummaryDuration": 3,
+    "KWaitFullUntil": 17
+  },
+  "orders": {
+    "B": {
+      "mode": "raw",
+      "range": [
+        0,
+        9
+      ],
+      "due": 19
+    },
+    "C": {
+      "mode": "summary",
+      "due": 20
+    }
+  },
   "events": [
     [
-      "summary",
+      3,
+      "ask",
       "B",
-      1,
-      [
-        0,
-        2
-      ]
+      "raw"
     ],
     [
-      "request",
-      "B",
-      "raw",
-      "J"
-    ],
-    [
+      7,
       "ack",
       "B",
       2
     ],
     [
-      "gap",
-      "A",
-      1,
-      2
-    ],
-    [
-      "partial",
-      "A",
-      1,
-      1
-    ],
-    [
-      "adopted",
-      "B",
-      2,
-      "K"
-    ],
-    [
-      "raw",
-      "B",
-      2,
-      2
-    ],
-    [
-      "request",
+      10,
+      "ask",
       "C",
-      "raw",
+      "summary"
+    ],
+    [
+      11,
+      "cacheIndex",
+      "B",
+      "wave-41",
+      [
+        0,
+        6
+      ]
+    ],
+    [
+      12,
+      "prefixReady",
+      "A",
+      [
+        0,
+        5
+      ]
+    ],
+    [
+      14,
+      "repairCounterAtJ",
+      "A"
+    ],
+    [
+      18,
+      "query",
+      "C",
       "K"
+    ],
+    [
+      19,
+      "gatewayRejoins",
+      "B"
     ]
   ],
-  "control": {
+  "controls": {
     "oldPacket": [
       "raw",
       "B",
       1,
       2
     ],
-    "independent": [
-      "A",
-      1,
-      "J"
+    "gapAt": [
+      "B",
+      "wave-41",
+      6
     ],
-    "noCollisionPromise": [
-      "claim",
-      "A",
-      "repair",
-      "raw"
+    "duplicateReceipt": "repair-A",
+    "fullAdditions": [
+      "B",
+      "wave-41",
+      0,
+      9
+    ],
+    "splitAdditions": [
+      [
+        "B",
+        "wave-41",
+        0,
+        6
+      ],
+      [
+        "B",
+        "wave-41",
+        6,
+        9
+      ]
     ]
   }
 }

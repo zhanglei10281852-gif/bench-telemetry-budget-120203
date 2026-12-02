@@ -1,0 +1,103 @@
+{
+  "devices": {
+    "A": {
+      "epoch": 1,
+      "slot": "J"
+    },
+    "B": {
+      "epoch": 1,
+      "slot": "J"
+    },
+    "C": {
+      "epoch": 2,
+      "slot": "K"
+    }
+  },
+  "budget": {
+    "J": 4,
+    "K": 3
+  },
+  "modes": {
+    "summary": 1,
+    "raw": 3
+  },
+  "committed": [
+    [
+      "A",
+      "raw",
+      "J",
+      3
+    ]
+  ],
+  "events": [
+    [
+      "summary",
+      "B",
+      1,
+      [
+        0,
+        2
+      ]
+    ],
+    [
+      "request",
+      "B",
+      "raw",
+      "J"
+    ],
+    [
+      "ack",
+      "B",
+      2
+    ],
+    [
+      "gap",
+      "A",
+      1,
+      2
+    ],
+    [
+      "partial",
+      "A",
+      1,
+      1
+    ],
+    [
+      "adopted",
+      "B",
+      2,
+      "K"
+    ],
+    [
+      "raw",
+      "B",
+      2,
+      2
+    ],
+    [
+      "request",
+      "C",
+      "raw",
+      "K"
+    ]
+  ],
+  "control": {
+    "oldPacket": [
+      "raw",
+      "B",
+      1,
+      2
+    ],
+    "independent": [
+      "A",
+      1,
+      "J"
+    ],
+    "noCollisionPromise": [
+      "claim",
+      "A",
+      "repair",
+      "raw"
+    ]
+  }
+}

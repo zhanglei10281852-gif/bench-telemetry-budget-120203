@@ -14,7 +14,8 @@
       "range": [
         0,
         8
-      ]
+      ],
+      "localBufferSerial": "A-buffer-1"
     },
     "B": {
       "epoch": 1,
@@ -59,7 +60,8 @@
           15,
           17
         ]
-      }
+      },
+      "captureDomain": "wave-reference-15"
     },
     "B": {
       "cached": [
@@ -195,6 +197,12 @@
         6,
         9
       ]
-    ]
+    ],
+    "midHandoff": {
+      "device": "A",
+      "lastSentSeq": 5,
+      "firstBufferedSeq": 5,
+      "cutoffPolicy": "half-open"
+    }
   }
 }
